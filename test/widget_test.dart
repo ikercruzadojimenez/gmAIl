@@ -1,30 +1,57 @@
-// This is a basic Flutter widget test.
+// Pruebas básicas de la interfaz de gmAIl.
 //
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+// Los tests se ejecutan en el escritorio (no Android), así que se comprueba
+// la vista con barra lateral: secciones y navegación entre pantallas.
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 
 import 'package:app/main.dart';
+import 'package:app/objetivos_view.dart';
+import 'package:app/correos_view.dart';
+import 'package:app/buscador_view.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  // Tamaño de ventana de escritorio, como en las capturas de Windows.
+  void usarVentanaEscritorio(WidgetTester tester) {
+    tester.view.physicalSize = const Size(1400, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+  }
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  testWidgets('Arranca en Objetivos con la barra lateral', (tester) async {
+    usarVentanaEscritorio(tester);
+    await tester.pumpWidget(const gmAIl());
+    await tester.pumpAndSettle();
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    // Las tres secciones aparecen en la barra lateral.
+    expect(find.widgetWithText(ListTile, 'Objetivos'), findsOneWidget);
+    expect(find.widgetWithText(ListTile, 'Correos'), findsOneWidget);
+    expect(find.widgetWithText(ListTile, 'Buscador'), findsOneWidget);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // La pantalla inicial es la de Objetivos.
+    expect(find.byType(PantallaObjetivos), findsOneWidget);
+    expect(find.byType(PantallaCorreosCRM), findsNothing);
+    expect(find.byType(PantallaBuscador), findsNothing);
+  });
+
+  testWidgets('La barra lateral cambia de pantalla', (tester) async {
+    usarVentanaEscritorio(tester);
+    await tester.pumpWidget(const gmAIl());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.widgetWithText(ListTile, 'Correos'));
+    await tester.pumpAndSettle();
+    expect(find.byType(PantallaCorreosCRM), findsOneWidget);
+    expect(find.byType(PantallaObjetivos), findsNothing);
+
+    await tester.tap(find.widgetWithText(ListTile, 'Buscador'));
+    await tester.pumpAndSettle();
+    expect(find.byType(PantallaBuscador), findsOneWidget);
+    expect(find.byType(PantallaCorreosCRM), findsNothing);
+
+    await tester.tap(find.widgetWithText(ListTile, 'Objetivos'));
+    await tester.pumpAndSettle();
+    expect(find.byType(PantallaObjetivos), findsOneWidget);
   });
 }
