@@ -1,4 +1,4 @@
-package com.example.app
+package com.ikercruzado.gmail
 
 import io.flutter.embedding.android.FlutterActivity
 
