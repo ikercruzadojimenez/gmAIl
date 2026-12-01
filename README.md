@@ -42,3 +42,28 @@ git clone https://github.com/ikercruzadojimenez/gmAIl.git
 cd gmAIl
 flutter pub get
 flutter run
+```
+
+## Running Tests
+
+```bash
+flutter test
+```
+
+Widget tests cover the desktop layout: initial screen, sidebar sections, and navigation between *Goals*, *Emails* and *Search*.
+
+## Roadmap
+
+The frontend is complete and works with local sample data. Next steps:
+
+- **Persistence:** store goals, drafts and contacted companies in Firestore.
+- **Automation backend:** Google Apps Script to send approved drafts from Gmail and create interview events in Google Calendar.
+- **AI drafting:** Gemini-generated follow-up emails, triggered from the CRM view.
+
+---
+
+## © Copyright & License
+
+Copyright © 2026 Iker Cruzado Jiménez. All rights reserved.
+
+This repository is publicly available strictly for **portfolio and code-review purposes**. No license is granted to copy, modify, distribute, or use this code for commercial or non-commercial purposes without explicit written permission from the author.
