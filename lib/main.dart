@@ -6,11 +6,11 @@ import 'buscador_view.dart';
 import 'correos_view.dart';
 
 void main() {
-  runApp(const gmAIl());
+  runApp(const GmAIlApp());
 }
 
-class gmAIl extends StatelessWidget {
-  const gmAIl({super.key});
+class GmAIlApp extends StatelessWidget {
+  const GmAIlApp({super.key});
 
   @override
   Widget build(BuildContext context) {

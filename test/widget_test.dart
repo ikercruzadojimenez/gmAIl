@@ -6,10 +6,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:app/main.dart';
-import 'package:app/objetivos_view.dart';
-import 'package:app/correos_view.dart';
-import 'package:app/buscador_view.dart';
+import 'package:gmail_app/main.dart';
+import 'package:gmail_app/objetivos_view.dart';
+import 'package:gmail_app/correos_view.dart';
+import 'package:gmail_app/buscador_view.dart';
 
 void main() {
   // Tamaño de ventana de escritorio, como en las capturas de Windows.
@@ -21,7 +21,7 @@ void main() {
 
   testWidgets('Arranca en Objetivos con la barra lateral', (tester) async {
     usarVentanaEscritorio(tester);
-    await tester.pumpWidget(const gmAIl());
+    await tester.pumpWidget(const GmAIlApp());
     await tester.pumpAndSettle();
 
     // Las tres secciones aparecen en la barra lateral.
@@ -37,7 +37,7 @@ void main() {
 
   testWidgets('La barra lateral cambia de pantalla', (tester) async {
     usarVentanaEscritorio(tester);
-    await tester.pumpWidget(const gmAIl());
+    await tester.pumpWidget(const GmAIlApp());
     await tester.pumpAndSettle();
 
     await tester.tap(find.widgetWithText(ListTile, 'Correos'));
